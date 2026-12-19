@@ -369,8 +369,10 @@ def compare_explanations(
     reference: ReferenceModel,
     initial_evals: list[ConceptEvaluation],
     revised_evals: list[ConceptEvaluation],
+    initial_transcript: Optional[str] = None,
+    revised_transcript: Optional[str] = None,
 ) -> ComparisonResponse:
-    """Compute deterministic concept-status diffs in Python and synthesize `overall_feedback` via Gemini."""
+    """Compute deterministic concept-status diffs in Python and synthesize `overall_feedback` + `english_bridge` via Gemini."""
     if not initial_evals or not revised_evals:
         raise InvalidAssessmentInputError(
             "Both initial_evals and revised_evals must be non-empty lists."
@@ -382,12 +384,33 @@ def compare_explanations(
         revised_evals=revised_evals,
     )
 
+    initial_quotes = [
+        {
+            "concept_id": ev.concept_id,
+            "status": ev.status.value,
+            "evidence_quote": ev.evidence_quote,
+        }
+        for ev in initial_evals
+    ]
+    revised_quotes = [
+        {
+            "concept_id": ev.concept_id,
+            "status": ev.status.value,
+            "evidence_quote": ev.evidence_quote,
+        }
+        for ev in revised_evals
+    ]
+
     system_instruction, user_prompt = build_comparison_feedback_prompts(
         reference=reference,
         comparisons=deterministic.comparisons,
         recovered_count=deterministic.recovered_count,
         misconceptions_corrected_count=deterministic.misconceptions_corrected_count,
         still_missing_count=deterministic.still_missing_count,
+        initial_evals_evidence=initial_quotes,
+        revised_evals_evidence=revised_quotes,
+        initial_transcript=initial_transcript,
+        revised_transcript=revised_transcript,
     )
     feedback_draft = _invoke_structured_gemini(
         system_instruction=system_instruction,
@@ -402,4 +425,5 @@ def compare_explanations(
         misconceptions_corrected_count=deterministic.misconceptions_corrected_count,
         still_missing_count=deterministic.still_missing_count,
         overall_feedback=feedback_draft.overall_feedback,
+        english_bridge=feedback_draft.english_bridge,
     )

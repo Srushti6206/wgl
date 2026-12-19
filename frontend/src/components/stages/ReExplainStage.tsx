@@ -174,6 +174,8 @@ export function ReExplainStage({
         topic_id: referenceModel.topic_id,
         initial_evaluations: initialEvaluations,
         revised_evaluations: revisedEvaluation.evaluations,
+        initial_transcript: initialTranscript,
+        revised_transcript: revisedEvaluation.transcript_or_input,
         custom_reference_json: customRefJson,
       });
 

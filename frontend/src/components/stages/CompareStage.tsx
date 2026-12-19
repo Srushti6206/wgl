@@ -25,6 +25,7 @@ import type {
 } from "../../types/assessment";
 import { logFunctionCall } from "../../utils/logger";
 import { StatusBadge } from "../StatusBadge";
+import { VivaEnglishBridgeCard } from "../VivaEnglishBridgeCard";
 
 export interface CompareStageProps {
   referenceModel: ReferenceModel;
@@ -244,6 +245,11 @@ export function CompareStage({
           </table>
         </div>
       </div>
+
+      {/* Viva-Ready English Bridge (Default Expanded When Present) */}
+      {comparison.english_bridge && (
+        <VivaEnglishBridgeCard bridge={comparison.english_bridge} />
+      )}
 
       {/* Footer Actions */}
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4">

@@ -123,6 +123,24 @@ export interface ComparisonItem {
 }
 
 /**
+ * Maps an informal or multilingual student phrase to formal technical English.
+ */
+export interface TermUpgrade {
+  informal_or_multilingual: string;
+  formal_english_term: string;
+  why_it_helps: string;
+}
+
+/**
+ * Viva-Ready English Bridge grounded strictly in the student's captured/recovered ideas.
+ */
+export interface EnglishBridge {
+  viva_ready_summary: string;
+  term_upgrades: TermUpgrade[];
+  english_readiness_note: string;
+}
+
+/**
  * Complete before/after comparison report returned by `POST /api/compare`.
  */
 export interface ComparisonResponse {
@@ -132,6 +150,7 @@ export interface ComparisonResponse {
   misconceptions_corrected_count: number;
   still_missing_count: number;
   overall_feedback: string;
+  english_bridge?: EnglishBridge | null;
 }
 
 /**
@@ -141,5 +160,7 @@ export interface CompareRequestPayload {
   topic_id: string;
   initial_evaluations: ConceptEvaluation[];
   revised_evaluations: ConceptEvaluation[];
+  initial_transcript?: string | null;
+  revised_transcript?: string | null;
   custom_reference_json?: string | null;
 }

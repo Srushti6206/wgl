@@ -42,7 +42,7 @@ flowchart LR
 | **Stage 1–3 Capture Flow** | `stages/LandingStage.tsx`, `stages/TopicStage.tsx`, `stages/ExplainStage.tsx`, `hooks/useVoiceRecorder.ts` | Multilingual framing, curated + custom topic selection, `MediaRecorder` voice capture + typed fallback, and 1-click Hinglish sample for `db-normalization`. |
 | **Stage 4 Concept Analysis Dashboard** | `stages/AnalyzeStage.tsx`, `utils/assessmentHelpers.ts` | Qualitative summary strip, expandable transcript, status count pills, ~65% Concept Map cards with verbatim `evidence_quote` & **Probe Understanding →**, and ~35% sticky Diagnostic Probe panel. |
 | **Stage 5 Diagnostic Recovery Loop** | `stages/RecoverStage.tsx` | Non-judgmental Socratic probes, voice + typed capture, 1-click *"Try Recovery Answer Sample"* for `update_anomaly`, and animated `Lost → Recovered` hero card updating live app state. |
-| **Stage 6 & 7 Re-Explain & Compare** | `stages/ReExplainStage.tsx`, `stages/CompareStage.tsx`, `App.tsx` | Recovered/missing reminder strip, expandable initial transcript, automatic `evaluate` → `compare` handoff, deterministic summary pills, Before vs. After table, and topic reset/practice actions. |
+| **Stage 6 & 7 Re-Explain, Compare & Viva-Ready English Bridge** | `stages/ReExplainStage.tsx`, `stages/CompareStage.tsx`, `components/VivaEnglishBridgeCard.tsx`, `App.tsx` | Recovered/missing reminder strip, expandable initial transcript, single-call `overall_feedback` + `english_bridge` (`TermUpgrade`, `EnglishBridge`) generation, deterministic summary pills, Before vs. After table, and collapsible **Viva-Ready English Bridge** card with 1-click Copy. |
 
 ---
 

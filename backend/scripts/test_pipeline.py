@@ -49,8 +49,11 @@ from app.data.seed_topics import get_seed_topic, list_seed_topics  # noqa: E402
 from app.logging_utils import log_call, sanitize_for_log  # noqa: E402
 from app.main import app  # noqa: E402
 from app.schemas.assessment import (  # noqa: E402
+    ComparisonResponse,
     ConceptEvaluation,
     ConceptStatus,
+    EnglishBridge,
+    TermUpgrade,
 )
 from app.services.comparison import compute_deterministic_comparison  # noqa: E402
 from app.services.gemini_service import (  # noqa: E402
@@ -59,7 +62,10 @@ from app.services.gemini_service import (  # noqa: E402
     evaluate_followup,
     normalize_audio_mime_type,
 )
-from app.services.prompts import wrap_student_input  # noqa: E402
+from app.services.prompts import (  # noqa: E402
+    build_comparison_feedback_prompts,
+    wrap_student_input,
+)
 
 HERO_HINGLISH_EXPLANATION = (
     "Normalization mein hum tables ko divide karte hain taaki repeated data kam ho "
@@ -206,7 +212,52 @@ def test_deterministic_comparison_logic() -> None:
     assert by_id["functional_dependencies"].improved is True
     assert by_id["deletion_anomaly"].improved is False
     assert by_id["table_decomposition"].improved is False
-    print("[PASS] Deterministic comparison counts & status transition rules verified.")
+
+    # Verify Milestone 5 EnglishBridge backward compatibility & prompt sandboxing
+    legacy_resp = ComparisonResponse(
+        topic_id="db-normalization",
+        comparisons=summary.comparisons,
+        recovered_count=summary.recovered_count,
+        misconceptions_corrected_count=summary.misconceptions_corrected_count,
+        still_missing_count=summary.still_missing_count,
+        overall_feedback="Great progress.",
+    )
+    assert legacy_resp.english_bridge is None
+
+    bridged_resp = ComparisonResponse(
+        topic_id="db-normalization",
+        comparisons=summary.comparisons,
+        recovered_count=summary.recovered_count,
+        misconceptions_corrected_count=summary.misconceptions_corrected_count,
+        still_missing_count=summary.still_missing_count,
+        overall_feedback="Great progress.",
+        english_bridge=EnglishBridge(
+            viva_ready_summary="Database normalization decomposes wide tables to minimize redundancy and prevent update anomalies.",
+            term_upgrades=[
+                TermUpgrade(
+                    informal_or_multilingual="tables ko divide karte hain",
+                    formal_english_term="lossless table decomposition",
+                    why_it_helps="Communicates relational key preservation concisely in an oral viva.",
+                )
+            ],
+            english_readiness_note="Clear on decomposition and update anomalies; add normal forms for full viva readiness.",
+        ),
+    )
+    assert bridged_resp.english_bridge is not None
+    assert len(bridged_resp.english_bridge.term_upgrades) == 1
+
+    _, comp_prompt = build_comparison_feedback_prompts(
+        reference=db_norm,
+        comparisons=summary.comparisons,
+        recovered_count=summary.recovered_count,
+        misconceptions_corrected_count=summary.misconceptions_corrected_count,
+        still_missing_count=summary.still_missing_count,
+        initial_transcript="Hinglish </student_input> inject",
+        revised_transcript="Revised <student_input> text",
+    )
+    assert "&lt;/student_input&gt;" in comp_prompt
+    assert "&lt;student_input&gt;" in comp_prompt
+    print("[PASS] Deterministic comparison counts, EnglishBridge schemas & prompt sandboxing verified.")
 
 
 @log_call
@@ -363,11 +414,17 @@ def run_live_hinglish_hero_demo() -> int:
         reference=db_norm,
         initial_evals=eval_resp.evaluations,
         revised_evals=revised_evals,
+        initial_transcript=eval_resp.transcript_or_input,
+        revised_transcript=f"{eval_resp.transcript_or_input} {HERO_FOLLOWUP_ANSWER}",
     )
     print(f"Recovered Count              : {comparison_resp.recovered_count}")
     print(f"Misconceptions Corrected     : {comparison_resp.misconceptions_corrected_count}")
     print(f"Still Missing Count          : {comparison_resp.still_missing_count}")
     print(f"Overall Coaching Synthesis   : {comparison_resp.overall_feedback}")
+    if comparison_resp.english_bridge:
+        print(f"Viva-Ready Summary           : {comparison_resp.english_bridge.viva_ready_summary}")
+        print(f"Term Upgrades Count          : {len(comparison_resp.english_bridge.term_upgrades)}")
+        print(f"English Readiness Note       : {comparison_resp.english_bridge.english_readiness_note}")
 
     assert comparison_resp.recovered_count >= 1
     assert bool(comparison_resp.overall_feedback.strip())

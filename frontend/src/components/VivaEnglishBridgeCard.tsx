@@ -1,0 +1,151 @@
+/**
+ * Viva-Ready English Bridge Card (`frontend/src/components/VivaEnglishBridgeCard.tsx`)
+ * ====================================================================================
+ *
+ * Overview:
+ * Collapsible editorial card rendered inside Stage 7 (`CompareStage`) right
+ * below the **Before vs. After** concept table. Helps multilingual students
+ * bridge their captured and recovered ideas from Hinglish / Hindi / Marathi /
+ * informal speech into crisp formal academic English for an oral viva or exam—
+ * strictly without inventing concepts they missed or grading grammar pedantically.
+ *
+ * Sections:
+ * 1. **Your Explanation in Viva-Ready English**: 2–3 formal sentences grounded
+ *    in the student's actual mastery + 1-click **Copy** button.
+ * 2. **Term Upgrades**: 2–4 chips/rows mapping `informal_or_multilingual` →
+ *    **`formal_english_term`** with a concise `why_it_helps` caption.
+ * 3. **English Readiness**: Compact 1-line honest viva readiness note.
+ */
+
+import { useState } from "react";
+import type { EnglishBridge } from "../types/assessment";
+import { logFunctionCall } from "../utils/logger";
+
+export interface VivaEnglishBridgeCardProps {
+  bridge: EnglishBridge;
+}
+
+/**
+ * Render the collapsible Viva-Ready English Bridge card (expanded by default).
+ */
+export function VivaEnglishBridgeCard({ bridge }: VivaEnglishBridgeCardProps) {
+  logFunctionCall("VivaEnglishBridgeCard.render", {
+    termUpgradeCount: bridge.term_upgrades.length,
+  });
+
+  const [isExpanded, setIsExpanded] = useState<boolean>(true);
+  const [copied, setCopied] = useState<boolean>(false);
+
+  /**
+   * Copy `viva_ready_summary` to the system clipboard with brief visual feedback.
+   */
+  const handleCopySummary = async () => {
+    logFunctionCall("VivaEnglishBridgeCard.handleCopySummary");
+    try {
+      await navigator.clipboard.writeText(bridge.viva_ready_summary);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="mt-6 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-2xs">
+      {/* Collapsible Card Header */}
+      <button
+        type="button"
+        aria-expanded={isExpanded}
+        onClick={() => setIsExpanded((prev) => !prev)}
+        className="flex w-full cursor-pointer items-center justify-between gap-4 border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4 text-left transition hover:bg-slate-100/80"
+      >
+        <div>
+          <span className="text-xs font-semibold tracking-wider text-[#0F172A] uppercase">
+            Viva-Ready English Bridge
+          </span>
+          <p className="mt-0.5 text-xs text-[#475569]">
+            Your own captured &amp; recovered ideas phrased in formal exam/viva
+            terminology
+          </p>
+        </div>
+        <span className="text-xs font-medium text-[#475569]">
+          {isExpanded ? "Collapse ↑" : "Expand ↓"}
+        </span>
+      </button>
+
+      {isExpanded && (
+        <div className="space-y-6 p-6">
+          {/* 1. Your Explanation in Viva-Ready English */}
+          <div>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <h4 className="text-xs font-semibold tracking-wide text-[#475569] uppercase">
+                Your Explanation in Viva-Ready English
+              </h4>
+              <button
+                type="button"
+                onClick={() => {
+                  void handleCopySummary();
+                }}
+                className="cursor-pointer rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#0F172A] transition hover:border-slate-300 hover:bg-slate-100"
+              >
+                {copied ? "Copied ✓" : "Copy"}
+              </button>
+            </div>
+
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+              <p className="font-editorial-serif text-sm leading-relaxed text-[#0F172A] sm:text-base">
+                {bridge.viva_ready_summary}
+              </p>
+            </div>
+          </div>
+
+          {/* 2. Term Upgrades */}
+          {bridge.term_upgrades.length > 0 && (
+            <div>
+              <h4 className="mb-2.5 text-xs font-semibold tracking-wide text-[#475569] uppercase">
+                Term Upgrades ({bridge.term_upgrades.length})
+              </h4>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {bridge.term_upgrades.map((upgrade, index) => (
+                  <div
+                    key={`${upgrade.formal_english_term}-${index}`}
+                    className="rounded-lg border border-[#E2E8F0] bg-white p-3.5"
+                  >
+                    <div className="flex flex-wrap items-baseline gap-1.5 text-xs sm:text-sm">
+                      <span className="italic text-[#475569]">
+                        “{upgrade.informal_or_multilingual}”
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-semibold text-[#0D9488]"
+                      >
+                        →
+                      </span>
+                      <strong className="font-semibold text-[#0F172A]">
+                        {upgrade.formal_english_term}
+                      </strong>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                      {upgrade.why_it_helps}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 3. English Readiness Note */}
+          <div className="border-t border-[#E2E8F0] pt-4">
+            <p className="text-xs leading-relaxed text-[#475569]">
+              <strong className="font-semibold text-[#0F172A]">
+                English Readiness:{" "}
+              </strong>
+              {bridge.english_readiness_note}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -308,6 +308,8 @@ async def post_compare_explanations(payload: CompareRequest) -> ComparisonRespon
             reference,
             payload.initial_evaluations,
             payload.revised_evaluations,
+            payload.initial_transcript,
+            payload.revised_transcript,
         )
     except Exception as err:
         _raise_http_for_service_error(err)
