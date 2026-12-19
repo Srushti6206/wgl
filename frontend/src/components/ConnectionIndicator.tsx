@@ -54,7 +54,7 @@ export function ConnectionIndicator({
           : `Connected · API key pending in backend/.env`;
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs text-[#475569] shadow-2xs">
+    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs text-[#475569] shadow-2xs dark:border-[#1F2B22] dark:bg-[#111713] dark:text-[#94A39B]">
       <span className={`h-2 w-2 rounded-full ${dotClass}`} />
       <span>{summaryText}</span>
       <button
@@ -63,7 +63,7 @@ export function ConnectionIndicator({
           void onRefresh();
         }}
         disabled={status === "checking"}
-        className="ml-1 font-medium text-[#0F172A] underline decoration-[#CBD5E1] underline-offset-2 transition hover:decoration-[#0F172A] disabled:opacity-50"
+        className="ml-1 cursor-pointer font-medium text-[#0F172A] underline decoration-[#CBD5E1] underline-offset-2 transition hover:decoration-[#0F172A] disabled:opacity-50 dark:text-[#F3F6F4] dark:decoration-[#2C3E2F] dark:hover:decoration-[#A3E635]"
       >
         Refresh
       </button>

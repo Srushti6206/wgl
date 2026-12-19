@@ -35,6 +35,7 @@ import {
 } from "./components/stages/ReExplainStage";
 import { TopicStage } from "./components/stages/TopicStage";
 import { useBackendHealth } from "./hooks/useBackendHealth";
+import { useTheme } from "./hooks/useTheme";
 import type {
   ComparisonResponse,
   ConceptEvaluation,
@@ -50,6 +51,7 @@ import { logFunctionCall } from "./utils/logger";
  */
 export function App() {
   const { connection, refreshHealth } = useBackendHealth();
+  const { theme, toggleTheme } = useTheme();
 
   const [currentStage, setCurrentStage] = useState<LearningStageId>("landing");
   const [completedStages, setCompletedStages] = useState<Set<LearningStageId>>(
@@ -318,15 +320,17 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] transition-colors duration-200 dark:bg-[#0A0F0B] dark:text-[#F3F6F4]">
       <StageStepper
         currentStage={currentStage}
         completedStages={completedStages}
         selectedTopicName={selectedModel?.topic_name ?? null}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onSelectStage={handleSelectStage}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl px-6 pb-16 lg:px-10">
         {currentStage === "landing" && (
           <LandingStage
             connection={connection}

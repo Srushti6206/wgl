@@ -1,27 +1,18 @@
 /**
- * Editorial Design System & Semantic Status Tokens (`frontend/src/index.css`)
- * ===========================================================================
+ * Editorial Design System & Dual-Theme Tokens (`frontend/src/index.css`)
+ * =======================================================================
  *
  * Overview:
- * Establishes the calm, high-contrast educational intelligence visual language
- * for **What Got Lost?**. Avoids generic dark-chatbot or neon gradients in
- * favor of warm off-white editorial paper (`#F8FAFC`), crisp white surface
- * cards (`#FFFFFF`) with hair-line borders (`#E2E8F0`), deep charcoal ink
- * (`#0F172A`), and muted slate secondary copy (`#475569`).
- *
- * Semantic Assessment Status Tokens (M3 / M4):
- * - `captured`      : Emerald (`#10B981`)
- * - `partial`       : Amber   (`#F59E0B`)
- * - `lost`          : Rose    (`#F43F5E`)
- * - `misunderstood` : Orange  (`#EA580C`)
- * - `recovered`     : Teal    (`#0D9488`)
- *
- * Motion & Accessibility:
- * Defines lightweight CSS transitions and keyframes for the `Lost → Recovered`
- * diagnostic reveal while honoring `prefers-reduced-motion: reduce`.
+ * Establishes both the default **Dark Mode (obsidian-green + lime)** and
+ * **Light Mode (editorial off-white)** design systems for **What Got Lost?**.
+ * Uses Tailwind v4 `@custom-variant dark` alongside CSS custom properties so
+ * every surface, border, quote inset, and semantic status badge remains crisp
+ * and high-contrast in both themes.
  */
 
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-editorial-bg: #F8FAFC;
@@ -43,15 +34,23 @@
   --wgl-bg: #F8FAFC;
   --wgl-surface: #FFFFFF;
   --wgl-border: #E2E8F0;
+  --wgl-inset: #F1F5F9;
   --wgl-ink: #0F172A;
   --wgl-muted: #475569;
   --wgl-label: #64748B;
+  --wgl-accent: #0D9488;
+}
 
-  --wgl-status-captured: #10B981;
-  --wgl-status-partial: #F59E0B;
-  --wgl-status-lost: #F43F5E;
-  --wgl-status-misunderstood: #EA580C;
-  --wgl-status-recovered: #0D9488;
+.dark {
+  color-scheme: dark;
+  --wgl-bg: #0A0F0B;
+  --wgl-surface: #111713;
+  --wgl-border: #1F2B22;
+  --wgl-inset: #162019;
+  --wgl-ink: #F3F6F4;
+  --wgl-muted: #94A39B;
+  --wgl-label: #6B7C72;
+  --wgl-accent: #A3E635;
 }
 
 body {
@@ -66,6 +65,7 @@ body {
     "Helvetica Neue",
     Arial,
     sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .font-editorial-serif {
@@ -75,6 +75,16 @@ body {
     "Times New Roman",
     Times,
     serif;
+}
+
+.wgl-dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.32) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dark .wgl-dot-grid {
+  background-image: radial-gradient(rgba(163, 230, 53, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 @keyframes wgl-recovery-reveal {

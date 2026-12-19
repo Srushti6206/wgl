@@ -140,12 +140,12 @@ export function AnalyzeStage({
       {/* Stage Header */}
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+          <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase dark:text-[#6B7C72]">
             Step 4 of 7 · Concept Analysis
           </p>
           <h2
             id="analyze-stage-heading"
-            className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
+            className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F3F6F4]"
           >
             What Landed &amp; What Got Lost — {referenceModel.topic_name}
           </h2>
@@ -154,24 +154,24 @@ export function AnalyzeStage({
         <button
           type="button"
           onClick={onReviseInitialInput}
-          className="cursor-pointer text-xs font-medium text-[#64748B] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#0F172A]"
+          className="cursor-pointer text-xs font-medium text-[#64748B] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#0F172A] dark:text-[#94A39B] dark:decoration-[#2C3E2F] dark:hover:text-[#F3F6F4]"
         >
           ← Edit initial explanation
         </button>
       </div>
 
       {/* Qualitative Summary Strip (No Big Percentage Hero Metric) */}
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs dark:border-[#1F2B22] dark:bg-[#111713]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-medium text-[#0F172A]">
+            <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-xs font-medium text-[#0F172A] dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#F3F6F4]">
               Language: {studentLanguageDetected}
             </span>
             <button
               type="button"
               aria-expanded={showTranscript}
               onClick={() => setShowTranscript((prev) => !prev)}
-              className="cursor-pointer rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-medium text-[#475569] transition hover:border-slate-300 hover:text-[#0F172A]"
+              className="cursor-pointer rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-medium text-[#475569] transition hover:border-slate-300 hover:text-[#0F172A] dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#94A39B] dark:hover:border-[#2C3E2F] dark:hover:text-[#F3F6F4]"
             >
               {showTranscript
                 ? "Hide Transcript / Input ↑"
@@ -191,13 +191,13 @@ export function AnalyzeStage({
                   className={[
                     "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium transition",
                     isMuted
-                      ? "border-[#E2E8F0] bg-[#F8FAFC] text-slate-400"
+                      ? "border-[#E2E8F0] bg-[#F8FAFC] text-slate-400 dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#6B7C72]"
                       : token.badgeClass,
                   ].join(" ")}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      isMuted ? "bg-slate-300" : token.dotClass
+                      isMuted ? "bg-slate-300 dark:bg-[#2C3E2F]" : token.dotClass
                     }`}
                   />
                   <span>{token.label}:</span>
@@ -208,16 +208,16 @@ export function AnalyzeStage({
           </div>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base dark:text-[#94A39B]">
           {summaryFeedback}
         </p>
 
         {showTranscript && (
-          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/70 p-4">
-            <p className="mb-2 text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/70 p-4 dark:border-[#1F2B22] dark:bg-[#162019]/70">
+            <p className="mb-2 text-[11px] font-semibold tracking-wider text-[#64748B] uppercase dark:text-[#6B7C72]">
               Submitted Explanation / Transcript
             </p>
-            <blockquote className="rounded-r bg-slate-100/80 border-l-2 border-slate-400 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm">
+            <blockquote className="rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm dark:border-[#A3E635]/60 dark:bg-[#162019] dark:text-[#F3F6F4]/90">
               “{transcriptOrInput}”
             </blockquote>
           </div>
@@ -229,10 +229,10 @@ export function AnalyzeStage({
         {/* Concept Map / Grid */}
         <div className="space-y-4 lg:col-span-8">
           <div className="flex items-center justify-between">
-            <h3 className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+            <h3 className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase dark:text-[#6B7C72]">
               Concept Coverage Map ({currentEvaluations.length} Anchors)
             </h3>
-            <span className="text-xs text-[#64748B]">
+            <span className="text-xs text-[#64748B] dark:text-[#6B7C72]">
               Grounded strictly in your words
             </span>
           </div>
@@ -259,26 +259,28 @@ export function AnalyzeStage({
                   }
                 }}
                 className={[
-                  "rounded-xl border border-[#E2E8F0] p-5 transition-all duration-300",
+                  "rounded-xl border border-[#E2E8F0] p-5 transition-all duration-300 dark:border-[#1F2B22]",
                   statusToken.cardAccentClass,
                   isNewlyRecovered
-                    ? "wgl-recovery-reveal border-teal-300/80 shadow-xs"
+                    ? "wgl-recovery-reveal border-teal-300/80 shadow-xs dark:border-teal-500/40"
                     : isFocusedInPanel
-                      ? "ring-1 ring-indigo-300 shadow-xs"
+                      ? "ring-1 ring-indigo-300 shadow-xs dark:ring-[#A3E635]/50"
                       : "shadow-2xs",
-                  probeable ? "cursor-pointer hover:border-slate-300" : "",
+                  probeable
+                    ? "cursor-pointer hover:border-slate-300 dark:hover:border-[#2C3E2F]"
+                    : "",
                 ].join(" ")}
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="text-lg font-bold tracking-tight text-[#0F172A]">
+                    <h4 className="text-lg font-bold tracking-tight text-[#0F172A] dark:text-[#F3F6F4]">
                       {item.concept_name}
                     </h4>
-                    <span className="rounded border border-slate-200 bg-slate-100/80 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#64748B] uppercase">
+                    <span className="rounded border border-slate-200 bg-slate-100/80 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#64748B] uppercase dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#6B7C72]">
                       {item.importance}
                     </span>
                     {isPriority && (
-                      <span className="rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white uppercase">
+                      <span className="rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white uppercase dark:bg-[#A3E635] dark:text-[#0A0F0B]">
                         Priority Probe
                       </span>
                     )}
@@ -293,32 +295,32 @@ export function AnalyzeStage({
                 {/* Verbatim Evidence Quote */}
                 <div className="mt-3.5">
                   {noDirectEvidence ? (
-                    <p className="rounded-md border border-dashed border-slate-200 bg-slate-50/70 px-3 py-2 text-xs italic text-[#64748B]">
+                    <p className="rounded-md border border-dashed border-slate-200 bg-slate-50/70 px-3 py-2 text-xs italic text-[#64748B] dark:border-[#1F2B22] dark:bg-[#162019]/50 dark:text-[#6B7C72]">
                       No direct evidence found in explanation
                     </p>
                   ) : (
-                    <blockquote className="rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm">
+                    <blockquote className="rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm dark:border-[#A3E635]/50 dark:bg-[#162019] dark:text-[#F3F6F4]/90">
                       “{item.evidence_quote}”
                     </blockquote>
                   )}
                 </div>
 
                 {/* Rationale */}
-                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                <p className="mt-3 text-sm leading-relaxed text-[#475569] dark:text-[#94A39B]">
                   {item.rationale}
                 </p>
 
                 {/* Compact Next Step Strip */}
-                <div className="mt-3.5 rounded-lg border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-xs leading-relaxed text-[#475569]">
-                  <span className="mr-1.5 font-semibold tracking-wide text-indigo-700 uppercase">
+                <div className="mt-3.5 rounded-lg border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-xs leading-relaxed text-[#475569] dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#94A39B]">
+                  <span className="mr-1.5 font-semibold tracking-wide text-indigo-700 uppercase dark:text-[#A3E635]">
                     Next step:
                   </span>
                   <span>{item.suggested_action}</span>
                 </div>
 
                 {probeable && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
-                    <span className="text-[11px] font-medium text-[#64748B]">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3 dark:border-[#1F2B22]">
+                    <span className="text-[11px] font-medium text-[#64748B] dark:text-[#6B7C72]">
                       Diagnostic question available to check informal intuition
                     </span>
                     <button
@@ -331,7 +333,7 @@ export function AnalyzeStage({
                         setFocusedConceptId(item.concept_id);
                         onStartRecovery(item.concept_id);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-600 hover:text-white"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-600 hover:text-white dark:border-[#A3E635]/40 dark:bg-[#A3E635]/10 dark:text-[#A3E635] dark:hover:bg-[#A3E635] dark:hover:text-[#0A0F0B]"
                     >
                       Probe Understanding →
                     </button>
@@ -344,37 +346,37 @@ export function AnalyzeStage({
 
         {/* Sticky Diagnostic Probe Side Panel */}
         <aside className="lg:sticky lg:top-24 lg:col-span-4">
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-6 shadow-xs">
-            <span className="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-6 shadow-xs dark:border-[#2C3E2F] dark:bg-[#141D16]">
+            <span className="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase dark:text-[#A3E635]">
               Diagnostic Recovery Loop
             </span>
 
             {activePanelConcept && activePanelQuestion ? (
               <>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-bold tracking-tight text-[#0F172A]">
+                  <h3 className="text-lg font-bold tracking-tight text-[#0F172A] dark:text-[#F3F6F4]">
                     {activePanelConcept.concept_name}
                   </h3>
                   <StatusBadge status={activePanelConcept.status} />
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A39B]">
                   You may already know this intuitively even if the formal term
                   didn’t appear in your first pass.
                 </p>
 
-                <div className="mt-4 rounded-lg border border-indigo-200/80 bg-white p-4 shadow-2xs">
-                  <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+                <div className="mt-4 rounded-lg border border-indigo-200/80 bg-white p-4 shadow-2xs dark:border-[#1F2B22] dark:bg-[#111713]">
+                  <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase dark:text-[#6B7C72]">
                     Diagnostic Question
                   </p>
-                  <p className="font-editorial-serif mt-1.5 text-sm leading-relaxed text-[#0F172A] italic">
+                  <p className="font-editorial-serif mt-1.5 text-sm leading-relaxed text-[#0F172A] italic dark:text-[#F3F6F4]">
                     “{activePanelQuestion}”
                   </p>
                 </div>
 
                 {unresolvedProbeables.length > 1 && (
                   <div className="mt-4">
-                    <p className="mb-1.5 text-[11px] font-semibold tracking-wide text-[#64748B] uppercase">
+                    <p className="mb-1.5 text-[11px] font-semibold tracking-wide text-[#64748B] uppercase dark:text-[#6B7C72]">
                       Other probeable gaps ({unresolvedProbeables.length})
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -392,8 +394,8 @@ export function AnalyzeStage({
                             className={[
                               "cursor-pointer rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition",
                               isSelected
-                                ? "border-indigo-600 bg-indigo-600 text-white"
-                                : "border-indigo-200 bg-white text-[#475569] hover:border-indigo-300 hover:text-[#0F172A]",
+                                ? "border-indigo-600 bg-indigo-600 text-white dark:border-[#A3E635] dark:bg-[#A3E635] dark:text-[#0A0F0B]"
+                                : "border-indigo-200 bg-white text-[#475569] hover:border-indigo-300 hover:text-[#0F172A] dark:border-[#1F2B22] dark:bg-[#111713] dark:text-[#94A39B] dark:hover:border-[#2C3E2F] dark:hover:text-[#F3F6F4]",
                             ].join(" ")}
                           >
                             {candidate.concept_name}
@@ -408,7 +410,7 @@ export function AnalyzeStage({
                   <button
                     type="button"
                     onClick={() => onStartRecovery(activePanelConcept.concept_id)}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 dark:bg-[#A3E635] dark:text-[#0A0F0B] dark:hover:bg-[#bef264]"
                   >
                     Start Diagnostic Recovery →
                   </button>
@@ -416,7 +418,7 @@ export function AnalyzeStage({
                   <button
                     type="button"
                     onClick={onJumpToReExplain}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition hover:bg-indigo-50/40"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition hover:bg-indigo-50/40 dark:border-[#1F2B22] dark:bg-[#111713] dark:text-[#F3F6F4] dark:hover:border-[#2C3E2F]"
                   >
                     Explain Again →
                   </button>
@@ -424,10 +426,10 @@ export function AnalyzeStage({
               </>
             ) : (
               <>
-                <h3 className="mt-2 text-lg font-bold tracking-tight text-[#0F172A]">
+                <h3 className="mt-2 text-lg font-bold tracking-tight text-[#0F172A] dark:text-[#F3F6F4]">
                   Ready for Your Full Re-Explanation
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
+                <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#94A39B]">
                   {recoveredConceptIds.size > 0
                     ? `You recovered ${recoveredConceptIds.size} concept${
                         recoveredConceptIds.size > 1 ? "s" : ""
@@ -439,7 +441,7 @@ export function AnalyzeStage({
                   <button
                     type="button"
                     onClick={onJumpToReExplain}
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 dark:bg-[#A3E635] dark:text-[#0A0F0B] dark:hover:bg-[#bef264]"
                   >
                     Explain Again →
                   </button>
@@ -447,7 +449,7 @@ export function AnalyzeStage({
                     <button
                       type="button"
                       onClick={() => onStartRecovery()}
-                      className="inline-flex w-full cursor-pointer items-center justify-center rounded-lg border border-indigo-200 bg-white px-4 py-2 text-xs font-medium text-[#475569] hover:text-[#0F172A]"
+                      className="inline-flex w-full cursor-pointer items-center justify-center rounded-lg border border-indigo-200 bg-white px-4 py-2 text-xs font-medium text-[#475569] hover:text-[#0F172A] dark:border-[#1F2B22] dark:bg-[#111713] dark:text-[#94A39B] dark:hover:text-[#F3F6F4]"
                     >
                       Review Recovery Responses
                     </button>

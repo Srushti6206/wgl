@@ -169,9 +169,9 @@ function ProbeResponseComposer({
   return (
     <div className="space-y-5">
       {/* Non-Judgmental Diagnostic Question Card */}
-      <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-6 shadow-2xs">
+      <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-6 shadow-2xs dark:border-[#2C3E2F] dark:bg-[#141D16]">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase dark:text-[#A3E635]">
             Let’s check if you know this idea without the jargon
           </span>
           <StatusBadge
@@ -180,17 +180,17 @@ function ProbeResponseComposer({
           />
         </div>
 
-        <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0F172A]">
+        <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0F172A] dark:text-[#F3F6F4]">
           {conceptEvaluation.concept_name}
         </h3>
 
-        <div className="mt-4 rounded-xl border border-indigo-200/70 bg-white p-5 shadow-2xs">
-          <p className="font-editorial-serif text-base leading-relaxed text-[#0F172A] italic sm:text-lg">
+        <div className="mt-4 rounded-xl border border-indigo-200/70 bg-white p-5 shadow-2xs dark:border-[#1F2B22] dark:bg-[#111713]">
+          <p className="font-editorial-serif text-base leading-relaxed text-[#0F172A] italic sm:text-lg dark:text-[#F3F6F4]">
             “{diagnosticQuestion}”
           </p>
         </div>
 
-        <p className="mt-3 text-xs text-[#475569]">
+        <p className="mt-3 text-xs text-[#475569] dark:text-[#94A39B]">
           Answer in plain everyday words—English, Hindi, Marathi, or Hinglish.
           No textbook definition needed.
         </p>
@@ -203,8 +203,8 @@ function ProbeResponseComposer({
           className={[
             "rounded-xl border border-l-4 p-6 shadow-xs",
             isRecoveredHero
-              ? "wgl-recovery-reveal border-[#E2E8F0] border-l-teal-500 bg-teal-50/40"
-              : "border-[#E2E8F0] border-l-slate-400 bg-white",
+              ? "wgl-recovery-reveal border-[#E2E8F0] border-l-teal-500 bg-teal-50/40 dark:border-[#1F2B22] dark:border-l-teal-400 dark:bg-teal-950/25"
+              : "border-[#E2E8F0] border-l-slate-400 bg-white dark:border-[#1F2B22] dark:bg-[#111713]",
           ].join(" ")}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -212,7 +212,7 @@ function ProbeResponseComposer({
               <StatusBadge status={existingResult.previous_status} />
               <span
                 aria-hidden="true"
-                className="text-sm font-bold text-teal-600"
+                className="text-sm font-bold text-teal-600 dark:text-teal-400"
               >
                 →
               </span>
@@ -223,7 +223,7 @@ function ProbeResponseComposer({
             </div>
 
             {isRecoveredHero && (
-              <span className="rounded-full bg-teal-600 px-3 py-1 text-xs font-semibold text-white">
+              <span className="rounded-full bg-teal-600 px-3 py-1 text-xs font-semibold text-white dark:bg-teal-500 dark:text-[#0A0F0B]">
                 Understanding Recovered!
               </span>
             )}
@@ -232,17 +232,17 @@ function ProbeResponseComposer({
           {existingResult.follow_up_evidence &&
             existingResult.follow_up_evidence.toLowerCase() !==
               "no direct evidence found" && (
-              <blockquote className="mt-4 rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm">
+              <blockquote className="mt-4 rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm dark:border-[#A3E635]/60 dark:bg-[#162019] dark:text-[#F3F6F4]/90">
                 “{existingResult.follow_up_evidence}”
               </blockquote>
             )}
 
-          <p className="mt-3 text-sm leading-relaxed font-medium text-[#0F172A]">
+          <p className="mt-3 text-sm leading-relaxed font-medium text-[#0F172A] dark:text-[#F3F6F4]">
             {existingResult.feedback}
           </p>
 
-          <p className="mt-2.5 rounded-lg border border-slate-200/80 bg-white/80 px-3 py-2 text-xs leading-relaxed text-[#475569]">
-            <strong className="mr-1.5 font-semibold tracking-wide text-[#64748B] uppercase">
+          <p className="mt-2.5 rounded-lg border border-slate-200/80 bg-white/80 px-3 py-2 text-xs leading-relaxed text-[#475569] dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#94A39B]">
+            <strong className="mr-1.5 font-semibold tracking-wide text-[#64748B] uppercase dark:text-[#6B7C72]">
               Diagnostic note:
             </strong>
             {existingResult.rationale}
@@ -251,20 +251,20 @@ function ProbeResponseComposer({
       )}
 
       {/* Voice + Typed Answer Capture Card */}
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs dark:border-[#1F2B22] dark:bg-[#111713]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 dark:border-[#1F2B22]">
           <div>
-            <h4 className="text-sm font-semibold text-[#0F172A]">
+            <h4 className="text-sm font-semibold text-[#0F172A] dark:text-[#F3F6F4]">
               {existingResult ? "Try another response" : "Your Answer"}
             </h4>
-            <p className="text-xs text-[#475569]">
+            <p className="text-xs text-[#475569] dark:text-[#94A39B]">
               Speak briefly or type what would happen in that scenario.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5">
             {recorder.isRecording && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F43F5E]/30 bg-[#F43F5E]/10 px-3 py-1 text-xs font-semibold text-[#9F1239]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F43F5E]/30 bg-[#F43F5E]/10 px-3 py-1 text-xs font-semibold text-[#9F1239] dark:bg-rose-950/60 dark:text-rose-300">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#F43F5E]" />
                 {formatElapsedSeconds(recorder.elapsedSeconds)}
               </span>
@@ -277,7 +277,7 @@ function ProbeResponseComposer({
                 onClick={() => {
                   void startRecording();
                 }}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#0F172A] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] transition hover:bg-[#F8FAFC] disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#0F172A] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] transition hover:bg-[#F8FAFC] disabled:opacity-50 dark:border-[#2C3E2F] dark:bg-[#162019] dark:text-[#F3F6F4] dark:hover:border-[#A3E635]/60"
               >
                 <span className="h-2 w-2 rounded-full bg-[#F43F5E]" />
                 {hasAudio ? "Re-record" : "Record Voice Answer"}
@@ -286,7 +286,7 @@ function ProbeResponseComposer({
               <button
                 type="button"
                 onClick={stopRecording}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#F43F5E] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#9F1239]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#F43F5E] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#9F1239] dark:bg-rose-950/40 dark:text-rose-300"
               >
                 <span className="h-2 w-2 rounded-xs bg-[#F43F5E]" />
                 Stop Recording
@@ -296,7 +296,7 @@ function ProbeResponseComposer({
         </div>
 
         {recorder.audioUrl && !recorder.isRecording && (
-          <div className="mt-4 flex flex-col gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 sm:flex-row sm:items-center sm:justify-between dark:border-[#1F2B22] dark:bg-[#162019]">
             <audio
               controls
               src={recorder.audioUrl}
@@ -306,7 +306,7 @@ function ProbeResponseComposer({
               type="button"
               disabled={isSubmitting}
               onClick={clearRecording}
-              className="cursor-pointer self-end text-xs font-medium text-[#475569] underline hover:text-[#9F1239] sm:self-center"
+              className="cursor-pointer self-end text-xs font-medium text-[#475569] underline hover:text-[#9F1239] sm:self-center dark:text-[#94A39B] dark:hover:text-rose-300"
             >
               Remove audio
             </button>
@@ -316,7 +316,7 @@ function ProbeResponseComposer({
         {recorder.recorderError && (
           <p
             role="status"
-            className="mt-3 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3.5 py-2 text-xs text-[#92400E]"
+            className="mt-3 rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-3.5 py-2 text-xs text-[#92400E] dark:bg-amber-950/40 dark:text-amber-300"
           >
             {recorder.recorderError}
           </p>
@@ -326,7 +326,7 @@ function ProbeResponseComposer({
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor={`recovery-answer-${conceptEvaluation.concept_id}`}
-              className="text-xs font-semibold text-[#0F172A]"
+              className="text-xs font-semibold text-[#0F172A] dark:text-[#F3F6F4]"
             >
               Or type your answer
             </label>
@@ -336,7 +336,7 @@ function ProbeResponseComposer({
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleInsertRecoverySample}
-                className="cursor-pointer rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#0F172A] transition hover:border-slate-300 hover:bg-slate-100 disabled:opacity-50"
+                className="cursor-pointer rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#0F172A] transition hover:border-slate-300 hover:bg-slate-100 disabled:opacity-50 dark:border-[#2C3E2F] dark:bg-[#162019] dark:text-[#A3E635] dark:hover:border-[#A3E635]/60"
               >
                 Try Recovery Answer Sample
               </button>
@@ -353,14 +353,14 @@ function ProbeResponseComposer({
               if (submitError) setSubmitError(null);
             }}
             placeholder="Describe in plain words what happens…"
-            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-sm leading-relaxed text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:bg-white focus:outline-none dark:border-[#1F2B22] dark:bg-[#162019] dark:text-[#F3F6F4] dark:placeholder:text-[#6B7C72] dark:focus:border-[#A3E635]"
           />
         </div>
 
         {submitError && (
           <p
             role="alert"
-            className="mt-3 rounded-lg border border-[#F43F5E]/30 bg-[#F43F5E]/5 px-3.5 py-2 text-xs font-medium text-[#9F1239]"
+            className="mt-3 rounded-lg border border-[#F43F5E]/30 bg-[#F43F5E]/5 px-3.5 py-2 text-xs font-medium text-[#9F1239] dark:bg-rose-950/30 dark:text-rose-300"
           >
             {submitError}
           </p>
@@ -373,7 +373,7 @@ function ProbeResponseComposer({
             onClick={() => {
               void handleSubmitProbe();
             }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#A3E635] dark:text-[#0A0F0B] dark:hover:bg-[#bef264]"
           >
             {isSubmitting ? "Checking Intuition…" : "Check My Answer →"}
           </button>
@@ -442,16 +442,16 @@ export function RecoverStage({
   return (
     <section
       aria-labelledby="recover-stage-heading"
-      className="mx-auto max-w-3xl py-6"
+      className="w-full py-6"
     >
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
+          <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase dark:text-[#6B7C72]">
             Step 5 of 7 · Diagnostic Recovery
           </p>
           <h2
             id="recover-stage-heading"
-            className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl"
+            className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F3F6F4]"
           >
             Recover What Got Lost
           </h2>
@@ -460,22 +460,22 @@ export function RecoverStage({
         <button
           type="button"
           onClick={onBackToAnalyze}
-          className="cursor-pointer text-xs font-medium text-[#64748B] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#0F172A]"
+          className="cursor-pointer text-xs font-medium text-[#64748B] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#0F172A] dark:text-[#94A39B] dark:decoration-[#2C3E2F] dark:hover:text-[#F3F6F4]"
         >
           ← Back to Concept Map
         </button>
       </div>
 
       {recoverableList.length === 0 || !selectedConcept ? (
-        <div className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-center">
-          <p className="text-base font-semibold text-[#0F172A]">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-center dark:border-[#1F2B22] dark:bg-[#111713]">
+          <p className="text-base font-semibold text-[#0F172A] dark:text-[#F3F6F4]">
             No diagnostic probes needed—your explanation already captured the
             key concepts!
           </p>
           <button
             type="button"
             onClick={onProceedToReExplain}
-            className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#A3E635] dark:text-[#0A0F0B]"
           >
             Re-Explain Concept →
           </button>
@@ -501,8 +501,8 @@ export function RecoverStage({
                   className={[
                     "inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition",
                     isSelected
-                      ? "border-[#0F172A] bg-[#0F172A] text-white shadow-2xs"
-                      : "border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC]",
+                      ? "border-[#0F172A] bg-[#0F172A] text-white shadow-2xs dark:border-[#A3E635] dark:bg-[#A3E635] dark:text-[#0A0F0B]"
+                      : "border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC] dark:border-[#1F2B22] dark:bg-[#111713] dark:text-[#F3F6F4] dark:hover:border-[#2C3E2F] dark:hover:bg-[#162019]",
                   ].join(" ")}
                 >
                   <span>{item.concept_name}</span>
@@ -510,15 +510,15 @@ export function RecoverStage({
                     <span
                       className={`rounded px-1.5 py-0.2 text-[10px] ${
                         isSelected
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-100 text-[#475569]"
+                          ? "bg-white/20 text-white dark:bg-[#0A0F0B]/15 dark:text-[#0A0F0B]"
+                          : "bg-slate-100 text-[#475569] dark:bg-[#162019] dark:text-[#94A39B]"
                       }`}
                     >
                       Priority
                     </span>
                   )}
                   {item.status === "recovered" && (
-                    <span className="rounded-full bg-[#0D9488] px-1.5 py-0.2 text-[10px] text-white">
+                    <span className="rounded-full bg-[#0D9488] px-1.5 py-0.2 text-[10px] text-white dark:bg-teal-500 dark:text-[#0A0F0B]">
                       ✓ Recovered
                     </span>
                   )}
@@ -543,11 +543,11 @@ export function RecoverStage({
           />
 
           {/* Stage Transition Footer */}
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-5">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-5 dark:border-[#1F2B22]">
             <button
               type="button"
               onClick={onBackToAnalyze}
-              className="cursor-pointer rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition hover:bg-[#F8FAFC]"
+              className="cursor-pointer rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] transition hover:bg-[#F8FAFC] dark:border-[#1F2B22] dark:bg-[#111713] dark:text-[#F3F6F4] dark:hover:border-[#2C3E2F]"
             >
               ← Back to Concept Map
             </button>
@@ -555,7 +555,7 @@ export function RecoverStage({
             <button
               type="button"
               onClick={onProceedToReExplain}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1E293B]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-6 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1E293B] dark:bg-[#A3E635] dark:text-[#0A0F0B] dark:hover:bg-[#bef264]"
             >
               Re-Explain Concept →
             </button>

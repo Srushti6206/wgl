@@ -111,37 +111,47 @@ export const STATUS_VISUAL_TOKENS: Record<ConceptStatus, StatusVisualToken> = {
   captured: {
     label: "Captured",
     hex: "#10B981",
-    dotClass: "bg-emerald-500",
-    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    cardAccentClass: "border-l-4 border-l-emerald-500 bg-white",
+    dotClass: "bg-emerald-500 dark:bg-emerald-400",
+    badgeClass:
+      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-950/60 dark:text-emerald-300",
+    cardAccentClass:
+      "border-l-4 border-l-emerald-500 bg-white dark:bg-[#111713]",
   },
   partial: {
     label: "Partial",
     hex: "#F59E0B",
-    dotClass: "bg-amber-500",
-    badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
-    cardAccentClass: "border-l-4 border-l-amber-500 bg-white",
+    dotClass: "bg-amber-500 dark:bg-amber-400",
+    badgeClass:
+      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/35 dark:bg-amber-950/60 dark:text-amber-300",
+    cardAccentClass:
+      "border-l-4 border-l-amber-500 bg-white dark:bg-[#111713]",
   },
   lost: {
     label: "Lost",
     hex: "#F43F5E",
-    dotClass: "bg-rose-500",
-    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
-    cardAccentClass: "border-l-4 border-l-rose-500 bg-rose-50/30",
+    dotClass: "bg-rose-500 dark:bg-rose-400",
+    badgeClass:
+      "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/35 dark:bg-rose-950/60 dark:text-rose-300",
+    cardAccentClass:
+      "border-l-4 border-l-rose-500 bg-rose-50/30 dark:bg-rose-950/20",
   },
   misunderstood: {
     label: "Misunderstood",
     hex: "#EA580C",
-    dotClass: "bg-orange-500",
-    badgeClass: "border-orange-200 bg-orange-50 text-orange-800",
-    cardAccentClass: "border-l-4 border-l-orange-500 bg-white",
+    dotClass: "bg-orange-500 dark:bg-orange-400",
+    badgeClass:
+      "border-orange-200 bg-orange-50 text-orange-800 dark:border-orange-500/35 dark:bg-orange-950/60 dark:text-orange-300",
+    cardAccentClass:
+      "border-l-4 border-l-orange-500 bg-white dark:bg-[#111713]",
   },
   recovered: {
     label: "Recovered",
     hex: "#0D9488",
-    dotClass: "bg-teal-500",
-    badgeClass: "border-teal-200 bg-teal-50 text-teal-800",
-    cardAccentClass: "border-l-4 border-l-teal-500 bg-teal-50/40",
+    dotClass: "bg-teal-500 dark:bg-teal-400",
+    badgeClass:
+      "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-500/35 dark:bg-teal-950/60 dark:text-teal-300",
+    cardAccentClass:
+      "border-l-4 border-l-teal-500 bg-teal-50/40 dark:bg-teal-950/25",
   },
 };
 
