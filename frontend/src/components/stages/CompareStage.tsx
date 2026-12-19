@@ -62,7 +62,7 @@ export function CompareStage({
       className="mx-auto max-w-4xl py-6"
     >
       <div className="mb-6">
-        <p className="text-xs font-semibold tracking-wider text-[#475569] uppercase">
+        <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
           Step 7 of 7 · Before &amp; After Synthesis
         </p>
         <h2
@@ -75,10 +75,10 @@ export function CompareStage({
 
       {/* Qualitative Overall Feedback + Deterministic Metric Strip */}
       <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs sm:p-8">
-        <span className="text-xs font-semibold tracking-wider text-[#475569] uppercase">
+        <span className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
           Coaching Summary
         </span>
-        <p className="mt-2.5 text-base leading-relaxed text-[#0F172A]">
+        <p className="mt-2.5 text-base leading-relaxed text-[#475569]">
           {comparison.overall_feedback}
         </p>
 
@@ -150,17 +150,21 @@ export function CompareStage({
 
           {showTranscriptDiff && (
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs text-[#475569]">
-                <p className="mb-1 font-semibold text-[#0F172A]">
+              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
+                <p className="mb-2 text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
                   Initial Explanation (Stage 3)
                 </p>
-                <p className="italic">“{initialTranscript}”</p>
+                <blockquote className="rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic">
+                  “{initialTranscript}”
+                </blockquote>
               </div>
-              <div className="rounded-lg border border-[#0D9488]/30 bg-[#0D9488]/[0.04] p-3.5 text-xs text-[#0F172A]">
-                <p className="mb-1 font-semibold text-[#115E59]">
+              <div className="rounded-lg border border-teal-200/80 bg-teal-50/30 p-3.5">
+                <p className="mb-2 text-[11px] font-semibold tracking-wider text-teal-800 uppercase">
                   Revised Explanation (Stage 6)
                 </p>
-                <p className="italic">“{revisedTranscript}”</p>
+                <blockquote className="rounded-r border-l-2 border-teal-500 bg-white/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic">
+                  “{revisedTranscript}”
+                </blockquote>
               </div>
             </div>
           )}
@@ -170,7 +174,7 @@ export function CompareStage({
       {/* Before vs. After Concept Comparison Table */}
       <div className="mt-6 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-2xs">
         <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3.5">
-          <h3 className="text-xs font-semibold tracking-wider text-[#475569] uppercase">
+          <h3 className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
             Before vs. After Concept Breakdown ({comparison.comparisons.length})
           </h3>
         </div>
@@ -178,7 +182,7 @@ export function CompareStage({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E2E8F0] text-xs font-semibold text-[#475569] uppercase">
+              <tr className="border-b border-[#E2E8F0] text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
                 <th className="px-6 py-3">Concept</th>
                 <th className="px-4 py-3">Initial → Final</th>
                 <th className="px-4 py-3">Shift</th>

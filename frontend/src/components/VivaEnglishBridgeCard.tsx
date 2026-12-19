@@ -75,10 +75,10 @@ export function VivaEnglishBridgeCard({ bridge }: VivaEnglishBridgeCardProps) {
 
       {isExpanded && (
         <div className="space-y-6 p-6">
-          {/* 1. Your Explanation in Viva-Ready English */}
+          {/* 1. Your Explanation in Viva-Ready English (Soft Teal/Emerald Takeaway Box) */}
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h4 className="text-xs font-semibold tracking-wide text-[#475569] uppercase">
+              <h4 className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
                 Your Explanation in Viva-Ready English
               </h4>
               <button
@@ -86,13 +86,13 @@ export function VivaEnglishBridgeCard({ bridge }: VivaEnglishBridgeCardProps) {
                 onClick={() => {
                   void handleCopySummary();
                 }}
-                className="cursor-pointer rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#0F172A] transition hover:border-slate-300 hover:bg-slate-100"
+                className="cursor-pointer rounded-md border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-semibold text-teal-800 transition hover:bg-teal-100/80"
               >
                 {copied ? "Copied ✓" : "Copy"}
               </button>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+            <div className="rounded-xl border border-teal-200/80 bg-gradient-to-br from-teal-50/80 to-emerald-50/60 p-4 sm:p-5">
               <p className="font-editorial-serif text-sm leading-relaxed text-[#0F172A] sm:text-base">
                 {bridge.viva_ready_summary}
               </p>
@@ -102,23 +102,23 @@ export function VivaEnglishBridgeCard({ bridge }: VivaEnglishBridgeCardProps) {
           {/* 2. Term Upgrades */}
           {bridge.term_upgrades.length > 0 && (
             <div>
-              <h4 className="mb-2.5 text-xs font-semibold tracking-wide text-[#475569] uppercase">
+              <h4 className="mb-2.5 text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
                 Term Upgrades ({bridge.term_upgrades.length})
               </h4>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {bridge.term_upgrades.map((upgrade, index) => (
                   <div
                     key={`${upgrade.formal_english_term}-${index}`}
-                    className="rounded-lg border border-[#E2E8F0] bg-white p-3.5"
+                    className="rounded-lg border border-[#E2E8F0] bg-white p-3.5 shadow-2xs"
                   >
-                    <div className="flex flex-wrap items-baseline gap-1.5 text-xs sm:text-sm">
-                      <span className="italic text-[#475569]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+                      <span className="rounded bg-slate-100/90 px-2 py-0.5 text-slate-700 italic">
                         “{upgrade.informal_or_multilingual}”
                       </span>
                       <span
                         aria-hidden="true"
-                        className="font-semibold text-[#0D9488]"
+                        className="font-semibold text-teal-600"
                       >
                         →
                       </span>
@@ -126,7 +126,7 @@ export function VivaEnglishBridgeCard({ bridge }: VivaEnglishBridgeCardProps) {
                         {upgrade.formal_english_term}
                       </strong>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#475569]">
                       {upgrade.why_it_helps}
                     </p>
                   </div>
@@ -136,10 +136,10 @@ export function VivaEnglishBridgeCard({ bridge }: VivaEnglishBridgeCardProps) {
           )}
 
           {/* 3. English Readiness Note */}
-          <div className="border-t border-[#E2E8F0] pt-4">
+          <div className="rounded-lg border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5">
             <p className="text-xs leading-relaxed text-[#475569]">
-              <strong className="font-semibold text-[#0F172A]">
-                English Readiness:{" "}
+              <strong className="mr-1.5 font-semibold tracking-wide text-[#64748B] uppercase">
+                English Readiness:
               </strong>
               {bridge.english_readiness_note}
             </p>

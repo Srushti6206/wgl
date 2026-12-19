@@ -101,6 +101,7 @@ export interface StatusVisualToken {
   hex: string;
   dotClass: string;
   badgeClass: string;
+  cardAccentClass: string;
 }
 
 /**
@@ -110,32 +111,37 @@ export const STATUS_VISUAL_TOKENS: Record<ConceptStatus, StatusVisualToken> = {
   captured: {
     label: "Captured",
     hex: "#10B981",
-    dotClass: "bg-[#10B981]",
-    badgeClass: "border-[#10B981]/30 bg-[#10B981]/10 text-[#065F46]",
+    dotClass: "bg-emerald-500",
+    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    cardAccentClass: "border-l-4 border-l-emerald-500 bg-white",
   },
   partial: {
     label: "Partial",
     hex: "#F59E0B",
-    dotClass: "bg-[#F59E0B]",
-    badgeClass: "border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#92400E]",
+    dotClass: "bg-amber-500",
+    badgeClass: "border-amber-200 bg-amber-50 text-amber-800",
+    cardAccentClass: "border-l-4 border-l-amber-500 bg-white",
   },
   lost: {
     label: "Lost",
     hex: "#F43F5E",
-    dotClass: "bg-[#F43F5E]",
-    badgeClass: "border-[#F43F5E]/30 bg-[#F43F5E]/10 text-[#9F1239]",
+    dotClass: "bg-rose-500",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-800",
+    cardAccentClass: "border-l-4 border-l-rose-500 bg-rose-50/30",
   },
   misunderstood: {
     label: "Misunderstood",
     hex: "#EA580C",
-    dotClass: "bg-[#EA580C]",
-    badgeClass: "border-[#EA580C]/30 bg-[#EA580C]/10 text-[#9A3412]",
+    dotClass: "bg-orange-500",
+    badgeClass: "border-orange-200 bg-orange-50 text-orange-800",
+    cardAccentClass: "border-l-4 border-l-orange-500 bg-white",
   },
   recovered: {
     label: "Recovered",
     hex: "#0D9488",
-    dotClass: "bg-[#0D9488]",
-    badgeClass: "border-[#0D9488]/35 bg-[#0D9488]/12 text-[#115E59]",
+    dotClass: "bg-teal-500",
+    badgeClass: "border-teal-200 bg-teal-50 text-teal-800",
+    cardAccentClass: "border-l-4 border-l-teal-500 bg-teal-50/40",
   },
 };
 

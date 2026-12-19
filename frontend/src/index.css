@@ -29,6 +29,7 @@
   --color-editorial-border: #E2E8F0;
   --color-editorial-ink: #0F172A;
   --color-editorial-muted: #475569;
+  --color-editorial-label: #64748B;
 
   --color-status-captured: #10B981;
   --color-status-partial: #F59E0B;
@@ -44,6 +45,7 @@
   --wgl-border: #E2E8F0;
   --wgl-ink: #0F172A;
   --wgl-muted: #475569;
+  --wgl-label: #64748B;
 
   --wgl-status-captured: #10B981;
   --wgl-status-partial: #F59E0B;

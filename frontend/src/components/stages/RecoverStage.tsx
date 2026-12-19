@@ -169,9 +169,9 @@ function ProbeResponseComposer({
   return (
     <div className="space-y-5">
       {/* Non-Judgmental Diagnostic Question Card */}
-      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 shadow-2xs">
+      <div className="rounded-xl border border-indigo-200/80 bg-indigo-50/40 p-6 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold tracking-wide text-[#475569] uppercase">
+          <span className="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
             Let’s check if you know this idea without the jargon
           </span>
           <StatusBadge
@@ -180,11 +180,11 @@ function ProbeResponseComposer({
           />
         </div>
 
-        <h3 className="mt-2 text-lg font-bold text-[#0F172A]">
+        <h3 className="mt-2 text-xl font-bold tracking-tight text-[#0F172A]">
           {conceptEvaluation.concept_name}
         </h3>
 
-        <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+        <div className="mt-4 rounded-xl border border-indigo-200/70 bg-white p-5 shadow-2xs">
           <p className="font-editorial-serif text-base leading-relaxed text-[#0F172A] italic sm:text-lg">
             “{diagnosticQuestion}”
           </p>
@@ -201,10 +201,10 @@ function ProbeResponseComposer({
         <div
           key={`${existingResult.concept_id}-${existingResult.updated_status}`}
           className={[
-            "rounded-xl border p-6 shadow-xs",
+            "rounded-xl border border-l-4 p-6 shadow-xs",
             isRecoveredHero
-              ? "wgl-recovery-reveal border-[#0D9488]/50 bg-[#0D9488]/[0.05]"
-              : "border-[#E2E8F0] bg-white",
+              ? "wgl-recovery-reveal border-[#E2E8F0] border-l-teal-500 bg-teal-50/40"
+              : "border-[#E2E8F0] border-l-slate-400 bg-white",
           ].join(" ")}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -212,7 +212,7 @@ function ProbeResponseComposer({
               <StatusBadge status={existingResult.previous_status} />
               <span
                 aria-hidden="true"
-                className="text-sm font-bold text-[#0D9488]"
+                className="text-sm font-bold text-teal-600"
               >
                 →
               </span>
@@ -223,7 +223,7 @@ function ProbeResponseComposer({
             </div>
 
             {isRecoveredHero && (
-              <span className="rounded-full bg-[#0D9488] px-3 py-1 text-xs font-semibold text-white">
+              <span className="rounded-full bg-teal-600 px-3 py-1 text-xs font-semibold text-white">
                 Understanding Recovered!
               </span>
             )}
@@ -232,18 +232,18 @@ function ProbeResponseComposer({
           {existingResult.follow_up_evidence &&
             existingResult.follow_up_evidence.toLowerCase() !==
               "no direct evidence found" && (
-              <blockquote className="mt-4 border-l-2 border-[#0D9488] pl-3.5 text-xs italic text-[#0F172A] sm:text-sm">
+              <blockquote className="mt-4 rounded-r border-l-2 border-slate-400 bg-slate-100/80 px-3 py-2 text-xs leading-relaxed text-slate-800 italic sm:text-sm">
                 “{existingResult.follow_up_evidence}”
               </blockquote>
             )}
 
-          <p className="mt-3 text-sm leading-relaxed text-[#0F172A]">
+          <p className="mt-3 text-sm leading-relaxed font-medium text-[#0F172A]">
             {existingResult.feedback}
           </p>
 
-          <p className="mt-2 text-xs text-[#475569]">
-            <strong className="font-semibold text-[#0F172A]">
-              Diagnostic note:{" "}
+          <p className="mt-2.5 rounded-lg border border-slate-200/80 bg-white/80 px-3 py-2 text-xs leading-relaxed text-[#475569]">
+            <strong className="mr-1.5 font-semibold tracking-wide text-[#64748B] uppercase">
+              Diagnostic note:
             </strong>
             {existingResult.rationale}
           </p>
@@ -446,7 +446,7 @@ export function RecoverStage({
     >
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-[#475569] uppercase">
+          <p className="text-[11px] font-semibold tracking-wider text-[#64748B] uppercase">
             Step 5 of 7 · Diagnostic Recovery
           </p>
           <h2
@@ -460,7 +460,7 @@ export function RecoverStage({
         <button
           type="button"
           onClick={onBackToAnalyze}
-          className="cursor-pointer text-xs font-medium text-[#475569] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#0F172A]"
+          className="cursor-pointer text-xs font-medium text-[#64748B] underline decoration-[#CBD5E1] underline-offset-2 hover:text-[#0F172A]"
         >
           ← Back to Concept Map
         </button>
