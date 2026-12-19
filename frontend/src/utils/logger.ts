@@ -7,14 +7,13 @@
  * frontend services, hooks, and UI interactions in **What Got Lost?**. Mirrors
  * the backend's observability discipline by redacting sensitive keys (such as
  * API keys or tokens) and stripping inline binary/base64 media payloads (such
- * as future `Blob`, `ArrayBuffer`, or data-URI audio recordings).
+ * as `Blob`, `File`, `FormData` audio attachments, `ArrayBuffer`, or data URIs).
  *
  * Use Cases:
- * 1. API Client Tracing: Logs outgoing calls (`fetchBackendHealth`) with
- *    resolved URLs and timeout parameters.
- * 2. Hook & User Action Diagnostics: Logs manual connection re-checks and
- *    state transitions in browser developer tools without cluttering or
- *    exposing raw media buffers.
+ * 1. API Client Tracing: Logs outgoing calls (`fetchTopics`, `evaluateExplanation`,
+ *    etc.) with resolved URLs and form fields while stripping raw audio Blobs.
+ * 2. Hook & Stage Navigation Diagnostics: Logs stage transitions, voice
+ *    recorder lifecycle events, and health checks cleanly at INFO level.
  */
 
 const SENSITIVE_KEY_PARTS = ["api_key", "apikey", "secret", "token", "authorization", "password"];
@@ -39,7 +38,16 @@ export function sanitizeForLog(value: unknown, keyName?: string): unknown {
     return "[REDACTED]";
   }
   if (typeof Blob !== "undefined" && value instanceof Blob) {
-    return `<stripped Blob: ${value.size} bytes, type=${value.type || "unknown"}>`;
+    const fileLabel =
+      typeof File !== "undefined" && value instanceof File ? `name=${value.name}, ` : "";
+    return `<stripped Blob: ${fileLabel}${value.size} bytes, type=${value.type || "unknown"}>`;
+  }
+  if (typeof FormData !== "undefined" && value instanceof FormData) {
+    const formSummary: Record<string, unknown> = {};
+    value.forEach((entryValue, entryKey) => {
+      formSummary[entryKey] = sanitizeForLog(entryValue, entryKey);
+    });
+    return formSummary;
   }
   if (value instanceof ArrayBuffer) {
     return `<stripped ArrayBuffer: ${value.byteLength} bytes>`;

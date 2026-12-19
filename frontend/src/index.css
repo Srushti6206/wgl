@@ -1,1 +1,124 @@
+/**
+ * Editorial Design System & Semantic Status Tokens (`frontend/src/index.css`)
+ * ===========================================================================
+ *
+ * Overview:
+ * Establishes the calm, high-contrast educational intelligence visual language
+ * for **What Got Lost?**. Avoids generic dark-chatbot or neon gradients in
+ * favor of warm off-white editorial paper (`#F8FAFC`), crisp white surface
+ * cards (`#FFFFFF`) with hair-line borders (`#E2E8F0`), deep charcoal ink
+ * (`#0F172A`), and muted slate secondary copy (`#475569`).
+ *
+ * Semantic Assessment Status Tokens (M3 / M4):
+ * - `captured`      : Emerald (`#10B981`)
+ * - `partial`       : Amber   (`#F59E0B`)
+ * - `lost`          : Rose    (`#F43F5E`)
+ * - `misunderstood` : Orange  (`#EA580C`)
+ * - `recovered`     : Teal    (`#0D9488`)
+ *
+ * Motion & Accessibility:
+ * Defines lightweight CSS transitions and keyframes for the `Lost → Recovered`
+ * diagnostic reveal while honoring `prefers-reduced-motion: reduce`.
+ */
+
 @import "tailwindcss";
+
+@theme {
+  --color-editorial-bg: #F8FAFC;
+  --color-editorial-surface: #FFFFFF;
+  --color-editorial-border: #E2E8F0;
+  --color-editorial-ink: #0F172A;
+  --color-editorial-muted: #475569;
+
+  --color-status-captured: #10B981;
+  --color-status-partial: #F59E0B;
+  --color-status-lost: #F43F5E;
+  --color-status-misunderstood: #EA580C;
+  --color-status-recovered: #0D9488;
+}
+
+:root {
+  color-scheme: light;
+  --wgl-bg: #F8FAFC;
+  --wgl-surface: #FFFFFF;
+  --wgl-border: #E2E8F0;
+  --wgl-ink: #0F172A;
+  --wgl-muted: #475569;
+
+  --wgl-status-captured: #10B981;
+  --wgl-status-partial: #F59E0B;
+  --wgl-status-lost: #F43F5E;
+  --wgl-status-misunderstood: #EA580C;
+  --wgl-status-recovered: #0D9488;
+}
+
+body {
+  background-color: var(--wgl-bg);
+  color: var(--wgl-ink);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+.font-editorial-serif {
+  font-family:
+    Georgia,
+    "Cambria",
+    "Times New Roman",
+    Times,
+    serif;
+}
+
+@keyframes wgl-recovery-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.28);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.12);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+}
+
+@keyframes wgl-badge-pop {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.35);
+  }
+  60% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.14);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+}
+
+.wgl-recovery-reveal {
+  animation: wgl-recovery-reveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wgl-badge-recovered-pop {
+  animation: wgl-badge-pop 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wgl-recovery-reveal,
+  .wgl-badge-recovered-pop {
+    animation: none;
+  }
+}

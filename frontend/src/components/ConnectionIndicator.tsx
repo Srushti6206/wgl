@@ -1,18 +1,17 @@
 /**
- * Live Backend Connection Indicator (`frontend/src/components/ConnectionIndicator.tsx`)
- * =====================================================================================
+ * Compact Backend Health Badge (`frontend/src/components/ConnectionIndicator.tsx`)
+ * ================================================================================
  *
  * Overview:
- * Displays a live diagnostic card showing real-time connectivity to the
- * FastAPI `GET /api/health` endpoint, the configured Gemini model identifier,
- * and a boolean indicator for whether `GEMINI_API_KEY` is present in
- * `backend/.env` (never displaying or receiving any part of the key itself).
+ * Renders a subtle, compact editorial status pill displaying live backend
+ * reachability (`GET /api/health`), configured Gemini model ID, and boolean
+ * API key readiness—without ever receiving or rendering secret values.
  *
  * Use Cases:
- * 1. Local Dev Readiness Check: Immediately shows green/amber/red status dots
- *    for backend reachability and Gemini API key readiness.
- * 2. On-Demand Verification: Provides a "Re-check" button so developers can
- *    confirm backend restarts or `.env` edits with a single click.
+ * 1. Landing Stage Readiness Check: Gives students and sprint judges quiet
+ *    confidence that FastAPI and the Gemini API key are active before starting.
+ * 2. Single-Click Re-check: Clicking the badge triggers an immediate health
+ *    probe via `onRefresh`.
  */
 
 import type { BackendConnectionState } from "../types/health";
@@ -24,7 +23,7 @@ export interface ConnectionIndicatorProps {
 }
 
 /**
- * Render the live `/api/health` connection status card and manual refresh trigger.
+ * Render a compact, editorial live backend readiness badge.
  */
 export function ConnectionIndicator({
   connection,
@@ -32,99 +31,42 @@ export function ConnectionIndicator({
 }: ConnectionIndicatorProps) {
   logFunctionCall("ConnectionIndicator.render", { status: connection.status });
 
-  const { status, data, errorMessage, lastCheckedAt } = connection;
+  const { status, data } = connection;
 
-  const badgeConfig = {
-    checking: {
-      dotClass: "bg-amber-400 animate-pulse",
-      pillClass: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-      label: "Checking backend…",
-    },
-    connected: {
-      dotClass: "bg-emerald-400",
-      pillClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-      label: "Backend connected",
-    },
-    disconnected: {
-      dotClass: "bg-rose-400",
-      pillClass: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-      label: "Backend unreachable",
-    },
-  }[status];
+  const isKeyReady = status === "connected" && Boolean(data?.gemini_api_key_configured);
+
+  const dotClass =
+    status === "checking"
+      ? "bg-[#F59E0B] animate-pulse"
+      : status === "disconnected"
+        ? "bg-[#F43F5E]"
+        : isKeyReady
+          ? "bg-[#10B981]"
+          : "bg-[#F59E0B]";
+
+  const summaryText =
+    status === "checking"
+      ? "Checking API readiness…"
+      : status === "disconnected"
+        ? "Backend offline (start FastAPI on :8000)"
+        : isKeyReady
+          ? `System ready · ${data?.gemini_model}`
+          : `Connected · API key pending in backend/.env`;
 
   return (
-    <section
-      aria-label="Backend connection status"
-      className="rounded-xl border border-slate-800 bg-slate-900/70 p-6 shadow-lg"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${badgeConfig.pillClass}`}
-          >
-            <span className={`h-2 w-2 rounded-full ${badgeConfig.dotClass}`} />
-            {badgeConfig.label}
-          </span>
-          {lastCheckedAt && (
-            <span className="text-xs text-slate-500">
-              Checked {lastCheckedAt.toLocaleTimeString()}
-            </span>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            void onRefresh();
-          }}
-          disabled={status === "checking"}
-          className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Re-check /api/health
-        </button>
-      </div>
-
-      {status === "connected" && data && (
-        <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-800 pt-4 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-slate-500">
-              Service
-            </dt>
-            <dd className="mt-1 font-medium text-slate-200">
-              {data.service} <span className="text-slate-500">v{data.version}</span>
-            </dd>
-          </div>
-
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-slate-500">
-              Configured Model
-            </dt>
-            <dd className="mt-1 font-mono text-xs text-sky-300">
-              {data.gemini_model}
-            </dd>
-          </div>
-
-          <div>
-            <dt className="text-xs uppercase tracking-wider text-slate-500">
-              Gemini API Key Present
-            </dt>
-            <dd className="mt-1 font-medium">
-              {data.gemini_api_key_configured ? (
-                <span className="text-emerald-400">Yes (configured)</span>
-              ) : (
-                <span className="text-amber-400">No (placeholder in .env)</span>
-              )}
-            </dd>
-          </div>
-        </dl>
-      )}
-
-      {status === "disconnected" && errorMessage && (
-        <p className="mt-4 rounded-lg border border-rose-500/20 bg-rose-950/40 px-3 py-2 text-xs text-rose-300">
-          Connection error: {errorMessage}. Ensure the FastAPI server is running on{" "}
-          <code className="font-mono">http://localhost:8000</code>.
-        </p>
-      )}
-    </section>
+    <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs text-[#475569] shadow-2xs">
+      <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+      <span>{summaryText}</span>
+      <button
+        type="button"
+        onClick={() => {
+          void onRefresh();
+        }}
+        disabled={status === "checking"}
+        className="ml-1 font-medium text-[#0F172A] underline decoration-[#CBD5E1] underline-offset-2 transition hover:decoration-[#0F172A] disabled:opacity-50"
+      >
+        Refresh
+      </button>
+    </div>
   );
 }
