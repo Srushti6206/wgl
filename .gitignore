@@ -1,0 +1,50 @@
+# Environment variables & secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+ENV/
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Frontend dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Audio recordings & temporary media artifacts
+*.webm
+*.wav
+*.mp3
+*.ogg
+*.m4a
+*.flac
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
